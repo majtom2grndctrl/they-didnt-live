@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>They Didn't Live – Agent Context</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<h1>They Didn't Live – Agent Context</h1>
+<header>
+<dl>
+<dt>Read when</dt>
+<dd>Starting any task. Pick the 1–3 docs it needs; don't load everything.</dd>
+<dt>Key invariant</dt>
+<dd>Source of truth for project contracts, conventions and decisions that agents can't derive from the repo.</dd>
+<dt>Not for</dt>
+<dd>Engine internals (engine <code>context/lib/index.md</code>, via <code>CLAUDE.md</code>; an engine source checkout only, not a published build). Human how-tos (<code>README.md</code>, <code>docs/</code>).</dd>
+<dt>Related</dt>
+<dd><code>CLAUDE.md</code> (engine install, run and build scripts).</dd>
+</dl>
+</header>
+
+<h2 id="router">Agent Router (Task → Docs)</h2>
+<table>
+<tr><th>Task</th><th>Docs</th></tr>
+<tr><td>Recording a learning or decision</td><td><a href="#recording-knowledge">Recording knowledge</a>, below</td></tr>
+<tr><td>Writing agent-context files, code comments, docstrings or human docs; the <code>docs/</code> theme</td><td><a href="style.html">style.html</a></td></tr>
+<tr><td>Running the game, compiling maps, building a distribution</td><td><code>README.md</code>; <code>scripts/run.ps1</code>, <code>scripts/build-map.ps1</code> (their headers)</td></tr>
+<tr><td>Engine behavior, script API, map entities</td><td>Engine docs; routes in <code>CLAUDE.md</code></td></tr>
+</table>
+
+<h2 id="recording-knowledge">Recording Knowledge</h2>
+<p>This library is the project's memory and travels through Git. Never save project facts to per-machine agent memory.</p>
+<table>
+<tr><th>What you learned</th><th>Where it goes</th></tr>
+<tr><td>Durable contract, convention or cross-folder coupling</td><td>The doc its router row names. New topic: new doc plus router row, same change.</td></tr>
+<tr><td>Decision the owner made</td><td>The topic doc, stated as the rule, credited and dated (<a href="style.html#both-voices">style.html</a>).</td></tr>
+<tr><td>Quirk affecting one line of code</td><td>Code comment on that line.</td></tr>
+<tr><td>Brief for a piece of work (concept, punchlist)</td><td>Header of the work's own file, e.g. a generator script.</td></tr>
+<tr><td>Experiment log, step-by-step history</td><td>Nowhere durable. Keep the decision it led to.</td></tr>
+</table>
+<p>No plan lifecycle: record each decision here when it is made.</p>
+
+<h2 id="verified-against">Verified Against</h2>
+<p>Tool facts in this library match these versions. Recheck them after an upgrade.</p>
+<table>
+<tr><th>Tool</th><th>Version</th></tr>
+<tr><td>PostRetro engine</td><td>Published SDK build at <code>~\Tools\postretro-sdk</code> on the Windows PC (2026-11-28)</td></tr>
+</table>
+</body>
+</html>

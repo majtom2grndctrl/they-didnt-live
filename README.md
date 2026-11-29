@@ -16,6 +16,8 @@ install lives elsewhere.
 postretro.toml        project marker (name, mod = "base")
 content/base/         the game: maps, textures, models, scripts, start-script.ts
 scripts/              run.ps1 and build-map.ps1
+docs/                 design and direction docs (open docs/index.html)
+agent-context/        conventions and decisions for AI coding agents
 baked/                generated .prm material sidecars (ignored)
 .build-caches/        disposable compiler scratch (ignored)
 dist/                 distribution payloads (ignored)

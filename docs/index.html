@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview – They Didn't Live</title>
+<link rel="stylesheet" href="they-didnt-live.css">
+</head>
+<body>
+<nav aria-label="Documents">
+<p>They Didn't Live</p>
+<ul>
+<li><a href="index.html" aria-current="page">Overview</a></li>
+</ul>
+</nav>
+<main>
+<h1>They Didn't Live</h1>
+<p><em>They Didn't Live</em> is a first-person shooter that parodies John
+Carpenter's 1988 film <em>They Live</em>. It runs on PostRetro, a retro-style
+FPS engine, and keeps its maps, textures, models and scripts in this
+repository, apart from the engine itself.</p>
+<p>These pages are where the game's design and direction get written down for
+the people making it. They are young: this overview is the first of them.</p>
+
+<h2 id="putting-on-the-glasses">Putting On the Glasses</h2>
+<p>You need a published PostRetro SDK build unpacked on your machine. The
+project's scripts look for it in the folder named by the
+<code>POSTRETRO_ROOT</code> environment variable, or at
+<code>~\Tools\postretro-sdk</code> if that is unset. The SDK is the engine,
+its level compiler and its content tools; this repository holds only the
+game.</p>
+<p>From the repository root, start the engine on the game:</p>
+<pre><code>.\scripts\run.ps1</code></pre>
+<p>Until the game has a level, that opens the engine's built-in menu. Once a
+map exists at <code>content\base\maps\start.map</code>, compile it and open
+it:</p>
+<pre><code>.\scripts\build-map.ps1 start
+.\scripts\run.ps1 maps/start.prl</code></pre>
+<p>The project's <code>README.md</code> covers the layout and building a
+distribution. The SDK's own <code>docs/</code> folder covers level design,
+scripting and everything the engine can do.</p>
+
+<h2 id="where-things-live">Where Things Live</h2>
+<table>
+<tr><th>Folder</th><th>Holds</th></tr>
+<tr><td><code>content/base/</code></td><td>The game itself: maps, textures, models, scripts and <code>start-script.ts</code>. Everything here ships to players.</td></tr>
+<tr><td><code>docs/</code></td><td>These pages, for the people making the game.</td></tr>
+<tr><td><code>agent-context/</code></td><td>Working notes for AI coding agents: conventions and decisions, kept brief.</td></tr>
+<tr><td><code>scripts/</code></td><td>The run and map-build scripts.</td></tr>
+</table>
+
+<h2 id="adding-a-page">Adding a Page</h2>
+<p>Each page here is a plain HTML file styled by
+<code>they-didnt-live.css</code>, with no scripts and no classes, so it opens
+straight from disk in any browser. Copy this page as a starting point, add the
+new page to the Documents list on every page, and list its sections under
+Contents. The full rules are in <code>agent-context/style.html</code>, under
+HTML Conventions.</p>
+</main>
+<nav aria-label="Contents">
+<p>Contents</p>
+<ul>
+<li><a href="#putting-on-the-glasses">Putting On the Glasses</a></li>
+<li><a href="#where-things-live">Where Things Live</a></li>
+<li><a href="#adding-a-page">Adding a Page</a></li>
+</ul>
+</nav>
+</body>
+</html>

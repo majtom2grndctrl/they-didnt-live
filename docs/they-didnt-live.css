@@ -1,0 +1,334 @@
+/* They Didn't Live: theme for the human docs in docs/.
+ *
+ * The look of the film it parodies, seen through the sunglasses: the world
+ * drained to black and white, grainy late-80s film stock, and blunt
+ * billboard type in heavy condensed capitals. Hover and the current page
+ * "reveal": they invert, white on black or black on white, the way a
+ * billboard's hidden message snaps into view. Night (the street) is the
+ * default; under a light system theme the page is the billboard paper.
+ *
+ * Pages use semantic tags only (no classes): a "Documents" nav, <main>, and a
+ * "Contents" nav. System fonts only, so the docs read offline and alike on
+ * macOS and Windows (Futura on macOS, Bahnschrift's condensed cut on Windows).
+ */
+
+:root {
+  color-scheme: dark light;
+
+  /* Night: the street, through the glasses */
+  --ground: #0b0b0b;       /* page */
+  --panel: #161616;        /* table cells, code */
+  --panel-raised: #222;    /* header cells, hover */
+  --ink: #d9d9d6;          /* body text */
+  --ink-bright: #fff;      /* headings, emphasis */
+  --ink-dim: #8c8c88;      /* secondary text */
+  --rule: #3a3a3a;
+  --sign: #f4f4f0;         /* billboard white: blocks behind headings */
+  --sign-ink: #0b0b0b;     /* type on a billboard block */
+  --grain: rgb(255 255 255 / .035);
+  --scan: rgb(0 0 0 / .22);
+
+  --display: Futura, "Futura PT", Bahnschrift, "DIN Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --text: "Helvetica Neue", Helvetica, Arial, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Cascadia Mono", monospace;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    /* Day: the billboard itself, black type on paper */
+    --ground: #ecebe6;
+    --panel: #f7f6f2;
+    --panel-raised: #dcdbd5;
+    --ink: #1c1c1b;
+    --ink-bright: #000;
+    --ink-dim: #5d5d59;
+    --rule: #b9b8b1;
+    --sign: #0b0b0b;
+    --sign-ink: #f7f6f2;
+    --grain: rgb(0 0 0 / .03);
+    --scan: rgb(0 0 0 / .035);
+  }
+}
+
+/* ---- Page: grainy black-and-white film ------------------------------- */
+
+html {
+  background: var(--ground);
+  scroll-padding-top: 1.5rem;
+}
+
+body {
+  margin: 0;
+  padding: 3rem 1.5rem 6rem;
+  color: var(--ink);
+  font: 17px/1.6 var(--text);
+  /* Scanlines and a coarse grain, drawn with gradients: no image files. */
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 2px, var(--scan) 2px 3px),
+    repeating-radial-gradient(circle at 17% 31%, var(--grain) 0 1px, transparent 1px 3px),
+    var(--ground);
+  background-attachment: fixed;
+
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 46rem);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "site main"
+    "toc  main";
+  column-gap: 4.5rem;
+  justify-content: center;
+}
+
+::selection { background: var(--sign); color: var(--sign-ink); }
+
+main { grid-area: main; min-width: 0; }
+
+/* ---- Navigation -------------------------------------------------------- */
+
+nav { font: .84rem/1.4 var(--display); font-stretch: condensed; }
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav a {
+  color: var(--ink-dim);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+nav a:hover { color: var(--sign-ink); background: var(--sign); }
+
+nav > p {
+  margin: 0 0 .9rem;
+  color: var(--ink-dim);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+}
+
+/* The game's name, stencilled as a small sign */
+nav[aria-label="Documents"] { grid-area: site; margin-bottom: 2.5rem; }
+nav[aria-label="Documents"] > p {
+  display: inline-block;
+  padding: .3rem .55rem;
+  background: var(--sign);
+  color: var(--sign-ink);
+  font-size: .9rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+nav[aria-label="Documents"] li a {
+  display: block;
+  padding: .32rem .6rem;
+  border-left: 3px solid var(--rule);
+}
+/* The page you are on is revealed: inverted */
+nav[aria-label="Documents"] a[aria-current="page"] {
+  color: var(--sign-ink);
+  background: var(--sign);
+  border-left-color: var(--sign);
+  font-weight: 700;
+}
+
+nav[aria-label="Contents"] {
+  grid-area: toc;
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+nav[aria-label="Contents"] li { margin: .3rem 0; }
+nav[aria-label="Contents"] ul ul { margin: .25rem 0 .55rem .85rem; }
+nav[aria-label="Contents"] ul ul a { text-transform: none; letter-spacing: .02em; }
+
+/* ---- Headings: billboard type ------------------------------------------ */
+
+h1, h2, h3, h4 {
+  font-family: var(--display);
+  font-stretch: condensed;
+  color: var(--ink-bright);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+/* The title is the billboard: heavy capitals knocked out of a solid block */
+h1 {
+  margin: 0 0 2.25rem;
+  padding: .7rem 1rem .6rem;
+  background: var(--sign);
+  color: var(--sign-ink);
+  font-size: clamp(2.2rem, 1.4rem + 3vw, 3.6rem);
+  font-weight: 900;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  box-shadow: 6px 6px 0 var(--rule);
+}
+
+/* Section names: blunt capitals over a heavy bar */
+h2 {
+  margin: 3.5rem 0 1.1rem;
+  padding-bottom: .35rem;
+  border-bottom: 5px solid var(--ink-bright);
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+h3 {
+  margin: 2.4rem 0 .7rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+h4 { margin: 1.8rem 0 .5rem; font-size: 1.05rem; font-weight: 700; }
+
+h2[id], h3[id] { scroll-margin-top: 1.5rem; }
+
+/* ---- Prose -------------------------------------------------------------- */
+
+p, ul, ol, table, pre, blockquote { margin: 0 0 1.1rem; }
+ul, ol { padding-left: 1.35rem; }
+li { margin: .3rem 0; }
+li > ul, li > ol { margin: .3rem 0 .4rem; }
+li::marker { color: var(--ink-dim); }
+main ul > li::marker { content: "■  "; font-size: .7em; }
+
+strong { color: var(--ink-bright); font-weight: 700; }
+em { color: var(--ink-bright); }
+
+a {
+  color: var(--ink-bright);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .18em;
+}
+a:hover { color: var(--sign-ink); background: var(--sign); text-decoration: none; }
+a:focus-visible {
+  outline: 3px solid var(--ink-bright);
+  outline-offset: 2px;
+}
+
+/* A flyer pasted to the wall */
+blockquote {
+  padding: .6rem 1rem;
+  border: 2px solid var(--ink-bright);
+  color: var(--ink-bright);
+  font-family: var(--display);
+  font-stretch: condensed;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+hr {
+  height: 5px;
+  margin: 3rem 0;
+  border: 0;
+  background: repeating-linear-gradient(90deg, var(--ink-bright) 0 18px, transparent 18px 26px);
+}
+
+/* ---- Code --------------------------------------------------------------- */
+
+code {
+  font: .84em/1.5 var(--mono);
+  color: var(--ink-bright);
+  background: var(--panel-raised);
+  padding: .08em .32em;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  overflow-x: auto;
+  padding: 1rem 1.15rem;
+  background: #050505;
+  border: 1px solid var(--rule);
+  border-left: 5px solid var(--ink-bright);
+}
+pre code {
+  display: block;
+  padding: 0;
+  background: none;
+  color: #e6e6e2;
+  font-size: .8rem;
+  line-height: 1.45;
+  overflow-wrap: normal;
+  white-space: pre;
+}
+
+/* ---- Tables ------------------------------------------------------------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .9rem;
+  line-height: 1.45;
+  display: block;
+  overflow-x: auto;
+}
+th, td {
+  padding: .5rem .7rem;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--sign);
+  color: var(--sign-ink);
+  border-color: var(--sign);
+  font: 700 .8rem/1.3 var(--display);
+  font-stretch: condensed;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+tr:hover td { background: var(--panel-raised); }
+/* Paths in cells stay whole (no break at a hyphen); the table scrolls sideways if it must */
+td code { white-space: nowrap; }
+
+/* ---- Narrow screens: one column ---------------------------------------- */
+
+@media (max-width: 62rem) {
+  body {
+    display: block;
+    padding: 1.5rem 16px 4rem;
+    font-size: 16.5px;
+    background-attachment: scroll;
+  }
+  nav[aria-label="Documents"] { margin-bottom: 1.5rem; }
+  nav[aria-label="Documents"] ul { display: flex; flex-wrap: wrap; gap: .35rem; }
+  nav[aria-label="Contents"] {
+    position: static;
+    max-height: none;
+    margin-top: 4rem;
+    padding: 1.25rem 0 0;
+    border-top: 5px solid var(--ink-bright);
+  }
+  nav[aria-label="Contents"] ul ul { display: none; }
+  h1 { margin-top: 1rem; }
+  h2 { margin-top: 2.75rem; }
+}
+
+/* ---- Print: plain ink on paper ----------------------------------------- */
+
+@media print {
+  :root {
+    --ground: #fff; --panel: #fff; --panel-raised: #eee; --rule: #999;
+    --ink: #111; --ink-bright: #000; --ink-dim: #555;
+    --sign: #000; --sign-ink: #fff;
+  }
+  body { display: block; background: #fff; padding: 0; font-size: 11pt; }
+  nav { display: none; }
+  h1 { box-shadow: none; }
+  pre { background: #f2f2f2; }
+  pre code { color: #111; }
+  h2, h3 { break-after: avoid; }
+  pre, tr { break-inside: avoid; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}

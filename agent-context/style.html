@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Style Guide – They Didn't Live Agent Context</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<h1>Style Guide</h1>
+<header>
+<dl>
+<dt>Read when</dt>
+<dd>Writing or editing agent-context files, code comments, human docs.</dd>
+<dt>Key invariant</dt>
+<dd>Two voices. Agent docs are direct and brief. Human docs are confident, humble and accessible. Both are true: every claim checked.</dd>
+<dt>Related</dt>
+<dd>Engine style guide: engine <code>context/lib/context_style_guide.md</code>, in an engine source checkout (a published build has no <code>context/</code>; <code>CLAUDE.md</code>, The engine). <a href="index.html">index.html</a> (where knowledge goes).</dd>
+</dl>
+</header>
+
+<h2 id="both-voices">Both Voices</h2>
+<ul>
+<li><strong>True.</strong> Check every claim against the code, the engine install or a run before writing it. Mark what is not yet observed (an editor's behaviour, a command never run) as unverified, and say what would verify it.</li>
+<li><strong>Owner decisions.</strong> State the decision as the rule, credited and dated: <code>(owner, 2026-11-28)</code>. Quote the owner's words where they set the scope. "For now" marks a trial value; keep it with the rule until the owner settles it.</li>
+</ul>
+
+<h2 id="agent-voice">Agent Voice</h2>
+<p>Applies to: <code>agent-context/</code>, <code>CLAUDE.md</code>, code comments.</p>
+<p>Follow the engine style guide. Read it before writing here; don't copy it. Core principles:</p>
+<ul>
+<li><strong>Direct and brief.</strong> Active voice, short sentences, one idea each. Fragments in lists.</li>
+<li><strong>Durable.</strong> Describe what survives refactoring. Single-site detail goes in a code comment.</li>
+<li><strong>Seamless.</strong> Every edit reads as if the file was always written that way.</li>
+</ul>
+<p>Examples:</p>
+<table>
+<tr><th>Before</th><th>After</th><th>Why</th></tr>
+<tr><td>Maps should probably be compiled with the build script.</td><td>Compile maps with <code>scripts/build-map.ps1</code>. It passes <code>--baked-root</code> and <code>--cache-dir</code> to match what the engine reads.</td><td>Direct, and says why the rule exists.</td></tr>
+<tr><td>We fixed the grey textures on 2026-12-01 by changing the baked path.</td><td><code>--baked-root</code> names the directory that contains <code>materials/</code>. A mismatch fails silently: every surface renders grey.</td><td>Durable: the rule outlives the incident.</td></tr>
+</table>
+<p>Project differences from the engine guide:</p>
+<ul>
+<li>No plans folder or draft/ready/in-progress/done lifecycle. Briefs live with the work.</li>
+<li>Library files are HTML (below), not Markdown.</li>
+</ul>
+
+<h2 id="human-voice">Human Voice</h2>
+<p>Applies to: <code>README.md</code> files, <code>docs/</code>.</p>
+<ul>
+<li>Confident but humble. State what works plainly. Name limits once, plainly; don't hedge every line.</li>
+<li>Accessible across skill levels. Define a term on first use. Don't assume engine or tool knowledge.</li>
+<li>Explain why as well as what. Show a worked example where a rule might be misread.</li>
+<li>Full sentences and connected paragraphs. Warmer and longer than agent docs is fine.</li>
+</ul>
+
+<h2 id="code-text">Comments and Docstrings</h2>
+<ul>
+<li>A comment says why, or what a reader would get wrong. A quirk of one line goes on that line.</li>
+<li>A command-line script's header comment is its usage reference: invocations first, then behaviour, environment and exit status. Complete and compact, examples inline.</li>
+<li>A test file's header says what it covers and how to run it.</li>
+<li>A generator script's header holds the brief for its piece of work (<a href="index.html#recording-knowledge">index.html, Recording Knowledge</a>).</li>
+</ul>
+
+<h2 id="html">HTML Conventions</h2>
+<ul>
+<li>One topic per file. Add a router row in <a href="index.html">index.html</a> in the same change.</li>
+<li>Skeleton: <code>&lt;!doctype html&gt;</code>, <code>lang</code>, charset, <code>&lt;title&gt;</code>, link to <code>shared.css</code>.</li>
+<li>Open with a <code>&lt;header&gt;</code> definition list: Read when, Key invariant, Related (and Not for, if useful).</li>
+<li>Semantic tags only: headings, <code>p</code>, lists, <code>table</code>, <code>code</code>, <code>pre</code>, <code>a</code>. No scripts, no inline styles, no classes.</li>
+<li>Every <code>h2</code> gets a kebab-case <code>id</code>, so other docs can link to sections.</li>
+<li>Tables for mappings and option lists. Relative links between library files.</li>
+<li>Markup carries structure only. Keep it minimal; prose carries meaning.</li>
+</ul>
+<p>Human docs in <code>docs/</code> are HTML too, themed by <code>docs/they-didnt-live.css</code>: the parodied film's look through the sunglasses (black and white, film grain, heavy condensed billboard capitals; hover and the current page invert). Street at night by default; billboard paper under a light system theme. Same rules as above, except:</p>
+<ul>
+<li>Skeleton adds a viewport meta; the title is <code>&lt;Doc title&gt; – They Didn't Live</code>; link <code>they-didnt-live.css</code>.</li>
+<li>Body: <code>&lt;nav aria-label="Documents"&gt;</code> opening with <code>&lt;p&gt;They Didn't Live&lt;/p&gt;</code> and listing every doc in <code>docs/</code> (the current one marked <code>aria-current="page"</code>), then <code>&lt;main&gt;</code> opening with the <code>h1</code>, then <code>&lt;nav aria-label="Contents"&gt;</code> linking every <code>h2</code> and <code>h3</code>. No <code>&lt;header&gt;</code> list.</li>
+<li>New doc: add it to every page's Documents nav. New or renamed heading: give it an <code>id</code> and update Contents.</li>
+<li>The theme styles tags and those two navs only; still no classes, no inline styles, no scripts.</li>
+<li>Parody, not copy: no stills, posters or quoted dialogue from the film. Its look and the game's own wording only.</li>
+</ul>
+<p>Markdown stays for:</p>
+<ul>
+<li><code>CLAUDE.md</code>, <code>AGENTS.md</code> and <code>README.md</code> files. Tools and forges render them as Markdown.</li>
+<li><code>AGENTS.md</code> routes non-Claude agents to this library and to <code>CLAUDE.md</code>. Keep it a router: instructions go in <code>CLAUDE.md</code> or here, so the two files never disagree.</li>
+</ul>
+<p>Keep notes out of <code>content/base/</code>: a distribution publishes the mod's tree into the player payload (install <code>docs/distribution.md</code>). Notes about content go in <code>agent-context/</code> or <code>docs/</code>.</p>
+</body>
+</html>
